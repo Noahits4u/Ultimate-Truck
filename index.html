@@ -6,8 +6,9 @@
 <title>Ultimate Truck | Parts Number</title>
 <style>
 :root{--ink:#20231f;--muted:#69737d;--line:#e1e5e8;--orange:#d9682b;--green:#18794e;--amber:#916000}
-*{box-sizing:border-box}body{margin:0;background:#f4f5f6;color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
-header{background:#20231f}.banner{display:block;width:100%;max-height:290px;object-fit:cover;object-position:center 48%}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f6;color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+.banner{display:block;width:100%;max-height:290px;object-fit:cover;object-position:center 48%}
 main{max-width:980px;margin:32px auto;padding:0 20px 56px}
 h1{font-size:26px;text-align:center;letter-spacing:.12em;margin:0 0 24px}
 .panel{background:white;border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:0 4px 16px #00000008}
@@ -15,90 +16,112 @@ label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
 input{width:100%;height:46px;padding:0 13px;border:1px solid #cbd2d8;border-radius:6px;font:inherit}
 input:focus{outline:3px solid #d9682b26;border-color:var(--orange)}
 button{height:46px;padding:0 22px;border:0;border-radius:6px;background:var(--orange);color:white;font-weight:700;font-size:14px;cursor:pointer}
-button:hover{filter:brightness(.94)}button.secondary{background:#626b72}
-.login-wrap{max-width:420px;margin:45px auto}.login-wrap .banner{border-radius:8px;margin-bottom:20px}
-.login-title{text-align:center;font-size:21px;margin:0 0 18px}.field{margin-bottom:14px}
-.login-wrap button{width:100%}.error{color:#b42318;font-size:13px;margin:10px 0 0}
+button:hover{filter:brightness(.94)}
+button.secondary{background:#626b72}
+.login-wrap{max-width:420px;margin:45px auto}
+.login-wrap .banner{border-radius:8px;margin-bottom:20px}
+.login-title{text-align:center;font-size:21px;margin:0 0 18px}
+.field{margin-bottom:14px}
+.login-wrap button{width:100%}
+.error{color:#b42318;font-size:13px;margin:10px 0 0}
 .search-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end}
 .results-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 12px}
-.results-head h2{font-size:19px;margin:0}.sub{color:var(--muted);font-size:13px}
+.results-head h2{font-size:19px;margin:0}
+.sub{color:var(--muted);font-size:13px}
 .cards{display:grid;gap:11px}
 .card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:17px 19px;display:grid;grid-template-columns:1.3fr .7fr 1fr 1.3fr auto;gap:15px;align-items:center}
 .card.best{border-color:#83b99a;box-shadow:inset 3px 0 #26945f}
-.supplier{font-weight:700;font-size:16px}.tiny{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
-.value{font-size:16px;font-weight:700;margin-top:3px}.cost{font-size:18px}
+.supplier{font-weight:700;font-size:16px}
+.tiny{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.value{font-size:16px;font-weight:700;margin-top:3px}
+.cost{font-size:18px}
 .tag{display:inline-block;padding:4px 9px;border-radius:99px;background:#e8f4ed;color:var(--green);font-size:12px;font-weight:700;white-space:nowrap}
 .tag.out{background:#fff2d8;color:var(--amber)}
 .best-label{font-size:10px;color:var(--green);font-weight:800;text-transform:uppercase}
 .note{text-align:center;color:var(--muted);font-size:12px;margin-top:16px}
 .hidden{display:none!important}
-@media(max-width:720px){.search-grid{grid-template-columns:1fr}.search-grid button{width:100%}.card{grid-template-columns:1fr 1fr}.card .supplier{grid-column:1/-1}.results-head{align-items:start;flex-direction:column}.banner{max-height:210px}}
+@media(max-width:720px){
+.search-grid{grid-template-columns:1fr}
+.search-grid button{width:100%}
+.card{grid-template-columns:1fr 1fr}
+.card .supplier{grid-column:1/-1}
+.results-head{align-items:start;flex-direction:column}
+.banner{max-height:210px}
+}
 </style>
 </head>
 <body>
 <section id="loginScreen" class="login-wrap panel">
-  <img class="banner" src="ultimate-truck-banner.jpg" alt="Ultimate Truck logo">
-  <h2 class="login-title">Customer Login</h2>
-  <form id="loginForm">
-    <div class="field"><label for="username">Username</label><input id="username" value="123" autocomplete="username" required></div>
-    <div class="field"><label for="password">Password</label><input id="password" type="password" value="123" autocomplete="current-password" required></div>
-    <button type="submit">LOG IN</button>
-    <p id="loginError" class="error hidden">Incorrect username or password.</p>
-  </form>
-  <p class="note">Ultimate Truck · Parts Portal</p>
+<img class="banner" src="ultimate-truck-banner.jpg" alt="Ultimate Truck logo">
+<h2 class="login-title">Customer Login</h2>
+<form id="loginForm">
+<div class="field"><label for="username">Username</label><input id="username" value="123" autocomplete="username" required></div>
+<div class="field"><label for="password">Password</label><input id="password" type="password" value="123" autocomplete="current-password" required></div>
+<button type="submit">LOG IN</button>
+<p id="loginError" class="error hidden">Incorrect username or password.</p>
+</form>
+<p class="note">Ultimate Truck · Parts Portal</p>
 </section>
 
 <main id="partsScreen" class="hidden">
-  <img class="banner" src="ultimate-truck-banner.jpg" alt="Ultimate Truck logo">
-  <h1>PARTS NUMBER</h1>
-  <section class="panel">
-    <form id="searchForm" class="search-grid">
-      <div><label for="partNumber">PART NUMBER</label><input id="partNumber" value="zone123" placeholder="Enter part number" required></div>
-      <div><label for="manufacturer">MANUFACTURER</label><input id="manufacturer" placeholder="Enter manufacturer"></div>
-      <button type="submit">SEARCH</button>
-    </form>
-  </section>
-  <div class="results-head"><div><h2>Supplier results</h2><div id="searchedPart" class="sub">Search for a part to see suppliers.</div></div><div class="sub">Lowest available price first</div></div>
-  <section id="results" class="cards" aria-live="polite"></section>
-  <p class="note">DEMO ONLY: Supplier prices, stock quantities and dates are fictional. No supplier APIs are connected.</p>
-  <p class="note"><button id="logout" class="secondary" type="button">LOG OUT</button></p>
+<img class="banner" src="ultimate-truck-banner.jpg" alt="Ultimate Truck logo">
+<h1>PARTS NUMBER</h1>
+<section class="panel">
+<form id="searchForm" class="search-grid">
+<div><label for="partNumber">PART NUMBER</label><input id="partNumber" value="zone123" placeholder="Enter part number" required></div>
+<div><label for="manufacturer">MANUFACTURER</label><input id="manufacturer" placeholder="Enter manufacturer"></div>
+<button type="submit">SEARCH</button>
+</form>
+</section>
+<div class="results-head">
+<div><h2>Supplier results</h2><div id="searchedPart" class="sub">Search for a part to see suppliers.</div></div>
+<div class="sub">Lowest available price first</div>
+</div>
+<section id="results" class="cards" aria-live="polite"></section>
+<p class="note">DEMO ONLY: Supplier prices, stock quantities and dates are fictional. No supplier APIs are connected.</p>
+<p class="note"><button id="logout" class="secondary" type="button">LOG OUT</button></p>
 </main>
+
 <script>
 const demo=[
- {name:"Turn 14",stock:18,cost:89.50,ship:"Dec 21, 2026"},
- {name:"Midwest Wheel",stock:12,cost:94.25,ship:"Dec 22, 2026"},
- {name:"Keystone",stock:7,cost:102.00,ship:"Dec 23, 2026"},
- {name:"Meyer",stock:0,cost:98.75,ship:"Unavailable"}
+{name:"Turn 14",stock:18,cost:89.50,ship:"Dec 21, 2026"},
+{name:"Midwest Wheel",stock:12,cost:94.25,ship:"Dec 22, 2026"},
+{name:"Keystone",stock:7,cost:102.00,ship:"Dec 23, 2026"},
+{name:"Meyer",stock:0,cost:98.75,ship:"Unavailable"}
 ];
 const loginScreen=document.getElementById("loginScreen");
 const partsScreen=document.getElementById("partsScreen");
+
 document.getElementById("loginForm").addEventListener("submit",e=>{
- e.preventDefault();
- const ok=document.getElementById("username").value==="123" && document.getElementById("password").value==="123";
- document.getElementById("loginError").classList.toggle("hidden",ok);
- if(ok){loginScreen.classList.add("hidden");partsScreen.classList.remove("hidden");}
+e.preventDefault();
+const ok=document.getElementById("username").value==="123"&&document.getElementById("password").value==="123";
+document.getElementById("loginError").classList.toggle("hidden",ok);
+if(ok){loginScreen.classList.add("hidden");partsScreen.classList.remove("hidden");}
 });
+
 document.getElementById("logout").addEventListener("click",()=>{
- partsScreen.classList.add("hidden");loginScreen.classList.remove("hidden");
+partsScreen.classList.add("hidden");
+loginScreen.classList.remove("hidden");
 });
+
 document.getElementById("searchForm").addEventListener("submit",e=>{
- e.preventDefault();
- const part=document.getElementById("partNumber").value.trim();
- const maker=document.getElementById("manufacturer").value.trim();
- document.getElementById("searchedPart").textContent=part+(maker?" · "+maker:"");
- const sorted=[...demo].sort((a,b)=>{
-   if((a.stock>0)!==(b.stock>0))return a.stock>0?-1:1;
-   if(a.stock>0)return a.cost-b.cost;
-   return a.name.localeCompare(b.name);
- });
- document.getElementById("results").innerHTML=sorted.map((s,i)=>`
- <article class="card ${i===0&&s.stock>0?"best":""}">
-  <div><div class="supplier">${s.name}</div>${i===0&&s.stock>0?'<div class="best-label">Lowest available price</div>':'<div class="sub">Supplier result</div>'}</div>
-  <div><div class="tiny">Stock</div><div class="value">${s.stock}</div></div>
-  <div><div class="tiny">Your cost</div><div class="value cost">$${s.cost.toFixed(2)}</div></div>
-  <div><div class="tiny">Estimated ship date</div><div class="value">${s.ship}</div></div>
-  <div><span class="tag ${s.stock===0?"out":""}">${s.stock===0?"Out of stock":"In stock"}</span></div>
- </article>`).join("");
+e.preventDefault();
+const part=document.getElementById("partNumber").value.trim();
+const maker=document.getElementById("manufacturer").value.trim();
+document.getElementById("searchedPart").textContent=part+(maker?" · "+maker:"");
+const sorted=[...demo].sort((a,b)=>{
+if((a.stock>0)!==(b.stock>0))return a.stock>0?-1:1;
+if(a.stock>0)return a.cost-b.cost;
+return a.name.localeCompare(b.name);
+});
+document.getElementById("results").innerHTML=sorted.map((s,i)=>`
+<article class="card ${i===0&&s.stock>0?"best":""}">
+<div><div class="supplier">${s.name}</div>${i===0&&s.stock>0?'<div class="best-label">Lowest available price</div>':'<div class="sub">Supplier result</div>'}</div>
+<div><div class="tiny">Stock</div><div class="value">${s.stock}</div></div>
+<div><div class="tiny">Your cost</div><div class="value cost">$${s.cost.toFixed(2)}</div></div>
+<div><div class="tiny">Estimated ship date</div><div class="value">${s.ship}</div></div>
+<div><span class="tag ${s.stock===0?"out":""}">${s.stock===0?"Out of stock":"In stock"}</span></div>
+</article>`).join("");
 });
 </script>
 </body>
