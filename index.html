@@ -4,148 +4,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Parts Search Portal</title>
+<title>Ultimate Truck - Parts Search</title>
 
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:#f3f4f5;
-  color:#20242a;
-  font-family:Arial,Helvetica,sans-serif;
-}
-.logo{
-  display:block;
-  width:min(100% - 40px,900px);
-  height:150px;
-  object-fit:contain;
-  margin:30px auto 12px;
-  background:#000;
-}
-main{
-  max-width:1000px;
-  margin:30px auto;
-  padding:0 20px 50px;
-}
-.panel{
-  background:#fff;
-  border:1px solid #e0e3e6;
-  border-radius:10px;
-  padding:25px;
-  box-shadow:0 3px 12px #00000008;
-}
-.login{
-  max-width:420px;
-  margin:55px auto;
-}
-h2{
-  text-align:center;
-  font-size:21px;
-  margin:12px 0 24px;
-}
-label{
-  display:block;
-  font-size:13px;
-  font-weight:bold;
-  margin-bottom:7px;
-}
-input{
-  width:100%;
-  height:46px;
-  padding:0 13px;
-  border:1px solid #cbd0d5;
-  border-radius:6px;
-  font-size:15px;
-}
+body{margin:0;background:#f3f4f5;color:#20242a;font-family:Arial,Helvetica,sans-serif}
+.logo{display:block;width:min(100% - 40px,900px);height:150px;object-fit:contain;margin:30px auto 12px;background:#000}
+main{max-width:1000px;margin:30px auto;padding:0 20px 50px}
+.panel,.card{background:#fff;border:1px solid #e0e3e6;border-radius:10px;padding:22px}
+.login{max-width:420px;margin:55px auto}
+h2{text-align:center;font-size:21px;margin:12px 0 24px}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+input{width:100%;height:46px;padding:0 13px;border:1px solid #cbd0d5;border-radius:6px;font-size:15px}
 .field{margin-bottom:16px}
-button{
-  height:46px;
-  padding:0 25px;
-  border:0;
-  border-radius:6px;
-  background:#20242a;
-  color:#fff;
-  font-weight:bold;
-  cursor:pointer;
-}
+button{height:46px;padding:0 25px;border:0;border-radius:6px;background:#20242a;color:#fff;font-weight:bold;cursor:pointer}
 button:hover{background:#3b424a}
 .login button{width:100%}
-.search-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr auto;
-  gap:15px;
-  align-items:end;
-}
-.results-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin:28px 0 13px;
-}
-.results-head h2{
-  text-align:left;
-  margin:0;
-}
+.search-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:15px;align-items:end}
+.results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 13px}
+.results-head h2{text-align:left;margin:0}
 .muted{color:#737b84;font-size:13px}
 .cards{display:grid;gap:12px}
-.card{
-  background:white;
-  border:1px solid #e0e3e6;
-  border-radius:9px;
-  padding:18px;
-  display:grid;
-  grid-template-columns:1.2fr .7fr 1fr 1.3fr auto;
-  gap:14px;
-  align-items:center;
-}
-.card.best{border-left:4px solid #258452}
+.card{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:center}
 .supplier{font-size:16px;font-weight:bold}
-.tiny{
-  color:#737b84;
-  font-size:11px;
-  font-weight:bold;
-  text-transform:uppercase;
-}
-.value{font-size:16px;font-weight:bold;margin-top:5px}
+.description{font-size:13px;color:#555;margin-top:6px}
+.tiny{color:#737b84;font-size:11px;font-weight:bold;text-transform:uppercase}
+.value{font-size:16px;font-weight:bold;margin-top:5px;overflow-wrap:anywhere}
 .cost{font-size:18px}
-.tag{
-  display:inline-block;
-  background:#e8f4ed;
-  color:#18794e;
-  padding:5px 10px;
-  border-radius:20px;
-  font-size:12px;
-  font-weight:bold;
-  white-space:nowrap;
-}
+.tag{display:inline-block;background:#e8f4ed;color:#18794e;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
 .tag.out{background:#fff0d5;color:#916000}
-.best-label{
-  color:#18794e;
-  font-size:10px;
-  font-weight:bold;
-  margin-top:4px;
-}
-.note{
-  text-align:center;
-  color:#737b84;
-  font-size:12px;
-  margin-top:20px;
-}
+.tag.unknown{background:#e9edf1;color:#515b65}
 .error{color:#b42318;font-size:13px}
 .hidden{display:none!important}
-.logout{
-  display:block;
-  margin:20px auto 0;
-  background:#626b72;
-}
+.logout{display:block;margin:20px auto 0;background:#626b72}
 @media(max-width:720px){
-  .search-grid{grid-template-columns:1fr}
-  .search-grid button{width:100%}
-  .card{grid-template-columns:1fr 1fr}
-  .card .supplier{grid-column:1/-1}
-  .results-head{align-items:flex-start;flex-direction:column}
-  .logo{height:110px}
+.search-grid{grid-template-columns:1fr}
+.search-grid button{width:100%}
+.card{grid-template-columns:1fr 1fr}
+.card .supplier{grid-column:1/-1}
+.results-head{align-items:flex-start;flex-direction:column}
+.logo{height:110px}
 }
 </style>
 </head>
@@ -153,143 +51,194 @@ button:hover{background:#3b424a}
 <body>
 
 <section id="loginScreen" class="login panel">
-<img class="logo" src="ultimate-truck-banner.jpg" alt="Logo">
-
-<h2>Customer Login</h2>
-
+<img class="logo" src="ultimate-truck-banner.jpg" alt="Ultimate Truck">
+<h2>Employee Login</h2>
 <form id="loginForm">
-  <div class="field">
-    <label for="username">Username</label>
-    <input id="username" value="123" required>
-  </div>
-
-  <div class="field">
-    <label for="password">Password</label>
-    <input id="password" type="password" value="123" required>
-  </div>
-
-  <button type="submit">LOG IN</button>
-  <p id="loginError" class="error hidden">Incorrect username or password.</p>
+<div class="field">
+<label for="username">Username</label>
+<input id="username" required autocomplete="username">
+</div>
+<div class="field">
+<label for="password">Password</label>
+<input id="password" type="password" required autocomplete="current-password">
+</div>
+<button type="submit">LOG IN</button>
+<p id="loginError" class="error hidden">Incorrect username or password.</p>
 </form>
 </section>
 
 <main id="partsScreen" class="hidden">
-
-<img class="logo" src="ultimate-truck-banner.jpg" alt="Logo">
+<img class="logo" src="ultimate-truck-banner.jpg" alt="Ultimate Truck">
 
 <section class="panel">
 <form id="searchForm" class="search-grid">
-
-  <div>
-    <label for="partNumber">PART NUMBER</label>
-    <input id="partNumber" placeholder="Enter part number" required>
-  </div>
-
-  <div>
-    <label for="manufacturer">MANUFACTURER</label>
-    <input id="manufacturer" placeholder="Enter manufacturer">
-  </div>
-
-  <button type="submit">SEARCH</button>
-
+<div>
+<label for="partNumber">PART NUMBER</label>
+<input id="partNumber" placeholder="Enter part number" required>
+</div>
+<div>
+<label for="manufacturer">MANUFACTURER (OPTIONAL)</label>
+<input id="manufacturer" placeholder="Enter manufacturer">
+</div>
+<button type="submit" id="searchButton">SEARCH</button>
 </form>
 </section>
 
 <div class="results-head">
-  <div>
-    <h2>Supplier Results</h2>
-    <div id="searchedPart" class="muted">Enter a part number to search.</div>
-  </div>
-  <div class="muted">Lowest available price first</div>
+<div>
+<h2>Supplier Results</h2>
+<div id="searchedPart" class="muted">Enter a part number to search.</div>
+</div>
+<div class="muted">Live database results</div>
 </div>
 
 <section id="results" class="cards" aria-live="polite"></section>
-
-<p class="note">
-Demo only: supplier pricing, stock and shipping dates are fictional.
-Live supplier connections are not yet enabled.
-</p>
-
+<p id="searchMessage" class="muted"></p>
 <button id="logout" class="logout">LOG OUT</button>
-
 </main>
 
 <script>
-const suppliers=[
-{name:"Keystone",stock:7,cost:102.00,ship:"Dec 23, 2026"},
-{name:"Meyer",stock:0,cost:98.75,ship:"Unavailable"},
-{name:"Turn 14",stock:18,cost:89.50,ship:"Dec 21, 2026"},
-{name:"Midwest Wheel",stock:12,cost:94.25,ship:"Dec 22, 2026"}
-];
+const API_URL = "https://ultimate-truck-api.86964046.workers.dev";
 
-const loginScreen=document.getElementById("loginScreen");
-const partsScreen=document.getElementById("partsScreen");
+const SUPPLIERS = ["Keystone","Meyer","Turn 14","Midwest Wheel"];
 
-document.getElementById("loginForm").addEventListener("submit",e=>{
+const loginScreen = document.getElementById("loginScreen");
+const partsScreen = document.getElementById("partsScreen");
+
+document.getElementById("loginForm").addEventListener("submit", e => {
   e.preventDefault();
 
-  const valid=
-    document.getElementById("username").value==="123" &&
-    document.getElementById("password").value==="123";
+  // Temporary prototype login only. Replace with secure employee authentication
+  // before using this website for real employee accounts.
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
 
-  document.getElementById("loginError").classList.toggle("hidden",valid);
-
-  if(valid){
+  if (username === "123" && password === "123") {
     loginScreen.classList.add("hidden");
     partsScreen.classList.remove("hidden");
+    document.getElementById("loginError").classList.add("hidden");
+  } else {
+    document.getElementById("loginError").classList.remove("hidden");
   }
 });
 
-document.getElementById("logout").addEventListener("click",()=>{
+document.getElementById("logout").addEventListener("click", () => {
   partsScreen.classList.add("hidden");
   loginScreen.classList.remove("hidden");
 });
 
-document.getElementById("searchForm").addEventListener("submit",e=>{
-  e.preventDefault();
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[character]);
+}
 
-  const part=document.getElementById("partNumber").value.trim();
-  const maker=document.getElementById("manufacturer").value.trim();
+function stockLabel(product) {
+  const status = String(product?.stock_status || "unknown").toLowerCase();
 
-  document.getElementById("searchedPart").textContent=
-    "Search: "+part+(maker?" · "+maker:"");
+  if (status === "in_stock" || status === "in stock") {
+    return ["IN STOCK",""];
+  }
 
-  const sorted=[...suppliers].sort((a,b)=>{
-    if((a.stock>0)!==(b.stock>0))return a.stock>0?-1:1;
-    return a.stock>0?a.cost-b.cost:a.name.localeCompare(b.name);
-  });
+  if (status === "out_of_stock" || status === "out of stock") {
+    return ["OUT OF STOCK","out"];
+  }
 
-  document.getElementById("results").innerHTML=sorted.map((s,i)=>`
-    <article class="card ${i===0&&s.stock>0?"best":""}">
+  if (status === "not_carried" || status === "does not carry") {
+    return ["DOES NOT CARRY","unknown"];
+  }
+
+  return ["UNVERIFIED","unknown"];
+}
+
+function renderCard(name, product) {
+  const status = stockLabel(product);
+  const description = product?.description || "No product description available";
+  const price = product?.price == null
+    ? "Not available"
+    : "$" + Number(product.price).toFixed(2);
+
+  const stock = product?.stock_status === "in_stock" ||
+                product?.stock_status === "in stock"
+    ? (product.stock ?? "Available")
+    : "—";
+
+  return `
+    <article class="card">
       <div>
-        <div class="supplier">${s.name}</div>
-        ${i===0&&s.stock>0
-          ?'<div class="best-label">LOWEST AVAILABLE PRICE</div>'
-          :'<div class="muted">Supplier result</div>'}
+        <div class="supplier">${escapeHTML(name)}</div>
+        <div class="description">${escapeHTML(description)}</div>
       </div>
-
-      <div>
-        <div class="tiny">Stock</div>
-        <div class="value">${s.stock}</div>
-      </div>
-
       <div>
         <div class="tiny">Your Cost</div>
-        <div class="value cost">$${s.cost.toFixed(2)}</div>
+        <div class="value cost">${escapeHTML(price)}</div>
       </div>
-
       <div>
-        <div class="tiny">Estimated Ship Date</div>
-        <div class="value">${s.ship}</div>
-      </div>
-
-      <div>
-        <span class="tag ${s.stock===0?"out":""}">
-          ${s.stock===0?"OUT OF STOCK":"IN STOCK"}
-        </span>
+        <div class="tiny">Inventory</div>
+        <div class="value">${escapeHTML(stock)}</div>
+        <span class="tag ${status[1]}">${status[0]}</span>
       </div>
     </article>
-  `).join("");
+  `;
+}
+
+document.getElementById("searchForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const part = document.getElementById("partNumber").value.trim();
+  const maker = document.getElementById("manufacturer").value.trim();
+  const results = document.getElementById("results");
+  const message = document.getElementById("searchMessage");
+  const button = document.getElementById("searchButton");
+
+  document.getElementById("searchedPart").textContent =
+    "Search: " + part + (maker ? " · " + maker : "");
+
+  results.innerHTML = "";
+  message.textContent = "Searching database...";
+  button.disabled = true;
+
+  try {
+    const params = new URLSearchParams({partNumber:part});
+    if (maker) params.set("manufacturer",maker);
+
+    const response = await fetch(
+      API_URL + "/api/search?" + params.toString()
+    );
+
+    if (!response.ok) {
+      throw new Error("Search request failed (" + response.status + ")");
+    }
+
+    const data = await response.json();
+
+    if (!data.success) {
+      throw new Error(data.error || "Database search failed");
+    }
+
+    const products = data.products || [];
+
+    results.innerHTML = SUPPLIERS.map(name => {
+      const product = products.find(p =>
+        String(p.supplier).toLowerCase() === name.toLowerCase()
+      );
+      return renderCard(name, product);
+    }).join("");
+
+    message.textContent = products.length
+      ? "Found " + products.length + " matching database record(s)."
+      : "No matching product records found. Supplier inventory has not yet been fully connected.";
+
+  } catch (error) {
+    message.textContent = "Unable to search database: " + error.message;
+    results.innerHTML = "";
+  } finally {
+    button.disabled = false;
+  }
 });
 </script>
 
